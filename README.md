@@ -4,7 +4,7 @@ A physics-based 2D landscape platformer: an underground explorer with a grapplin
 gun swings through caves, mines and volcanic chambers. Built with **Phaser 3**,
 **Matter.js** (bundled with Phaser), **JavaScript** and **Vite**.
 
-**Playtest:** https://lonewolfproduction99-cpu.github.io/the-grappler/
+**Playtest:** https://lonewolfproduction99-cpu.github.io/The-grappler/
 (add `?debug` to the URL for an FPS / velocity readout, `?physics` to draw Matter bodies)
 
 ## Status
@@ -83,10 +83,10 @@ npm run preview   # serve the production build
 
 Every push to **`main`** runs `.github/workflows/deploy.yml`: install → unit tests →
 Vite build → deploy to GitHub Pages. `vite.config.js` uses `base: './'` so all asset
-paths are relative and work under the `/the-grappler/` subdirectory.
+paths are relative and work under the `/The-grappler/` subdirectory.
 
 Pages must be set to **Source: GitHub Actions** (Settings → Pages). This is already
-configured for this repo.
+enabled for this repo.
 
 ## Assets
 
