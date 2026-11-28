@@ -131,13 +131,25 @@ test('rope constraint removes only outward radial velocity (tangential preserved
   const player = { x: 200, y: 200, vx: 0, vy: 0, facing: 1, grounded: false };
   sys.attach({ x: 200, y: 40 }, player);
   assert.equal(sys.ropeLength, 160);
-  // stretched straight down with velocity (300 sideways, 200 outward)
+  // already-taut rope stretched straight down with velocity (300 sideways, 200 outward)
+  sys.taut = true;
   player.y = 210; player.vx = 300; player.vy = 200;
   const fix = sys.constrain(player);
   assert.ok(fix);
   assert.equal(fix.y, 200);
   assert.equal(fix.vy, 0);
   assert.equal(fix.vx, 300);
+});
+
+test('rope snapping taut redirects falling speed into the swing', () => {
+  const sys = new GrappleSystem(BOX, new Targeting(BOX, GRAPPLE), GRAPPLE);
+  const player = { x: 200, y: 200, vx: 100, vy: 0, facing: 1, grounded: false };
+  sys.attach({ x: 200, y: 40 }, player);
+  player.y = 205; player.vx = 100; player.vy = 600; // falling hard when rope snaps
+  const fix = sys.constrain(player);
+  assert.equal(fix.vy, 0);
+  assert.ok(fix.vx > 400, `expected strong swing, got ${fix.vx}`);
+  assert.ok(Math.hypot(fix.vx, fix.vy) <= Math.hypot(100, 600), 'never gains energy');
 });
 
 test('pendulum keeps energy and release keeps tangential velocity', () => {

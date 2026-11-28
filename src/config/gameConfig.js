@@ -43,9 +43,12 @@ export const GRAPPLE = {
   angleWeight: 1.0,
   distanceWeight: 0.55,
   ceilingBonus: 0.12,       // prefer surfaces facing down (ceilings) over walls
+  floorPenalty: 0.35,       // avoid targeting the tops of platforms
   switchMargin: 0.18,       // new target must beat the current one by this much
   minHoldMs: 140,           // min time a target is held before switching
   pressGraceMs: 150,        // press with no target still attaches if one appears this soon
+  tautRedirect: 0.8,        // share of radial speed turned into swing when the rope snaps taut
+  tautRedirectMinSpeed: 60,
   swingAccel: 1100,         // tangential accel from left/right while swinging
   swingMaxTangentialSpeed: 950,
   obstructionDetachSteps: 4,// rope detaches after being blocked this many steps
@@ -56,7 +59,8 @@ export const CAMERA = {
   lerp: 0.12,
   lookAhead: 150,
   lookAheadLerp: 0.035,
-  lookUp: 70                // keep extra space above the player for targeting
+  lookUp: 70,               // keep extra space above the player for targeting
+  lookUpTouch: 120          // more on touch devices so the on-screen buttons don't cover the player
 };
 
 export const COLORS = {

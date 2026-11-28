@@ -27,7 +27,7 @@ export class Hud {
   layout() {
     const { width, height } = this.scene.scale;
     this.banner.setPosition(width / 2, height / 2 - 40);
-    this.hint.setPosition(width / 2, 14);
+    this.hint.setPosition(width / 2, this.debug ? 72 : 46);
   }
 
   set({ room, checkpoint, deaths }) {

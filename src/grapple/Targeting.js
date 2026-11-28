@@ -33,7 +33,8 @@ export class Targeting {
     const angPenalty = Math.abs(ang - c.preferredAngleDeg) / 90;
     const distPenalty = Math.abs(dist / c.range - c.preferredDistanceRatio);
     const ceiling = ny > 0 ? c.ceilingBonus : 0; // surface faces downward
-    return 1 - angPenalty * c.angleWeight - distPenalty * c.distanceWeight + ceiling;
+    const floor = ny < 0 ? c.floorPenalty : 0;   // tops of platforms make poor swing points
+    return 1 - angPenalty * c.angleWeight - distPenalty * c.distanceWeight + ceiling - floor;
   }
 
   /** Is a stored target still reachable (in range, unobstructed)? */

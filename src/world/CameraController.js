@@ -8,9 +8,10 @@ export class CameraController {
     this.cam = scene.cameras.main;
     this.cfg = CAMERA;
     this.offsetX = 0;
+    this.lookUp = scene.sys.game.device.input.touch ? CAMERA.lookUpTouch : CAMERA.lookUp;
     this.cam.setBounds(0, 0, bounds.width, bounds.height);
     this.cam.startFollow(target, true, CAMERA.lerp, CAMERA.lerp);
-    this.cam.setFollowOffset(0, CAMERA.lookUp);
+    this.cam.setFollowOffset(0, this.lookUp);
     this.cam.setRoundPixels(true);
   }
 
@@ -22,12 +23,12 @@ export class CameraController {
     const desired = dir * this.cfg.lookAhead * speedFactor;
     this.offsetX += (desired - this.offsetX) * this.cfg.lookAheadLerp;
     // Phaser subtracts the follow offset, so negative X looks to the right.
-    this.cam.setFollowOffset(-this.offsetX, this.cfg.lookUp);
+    this.cam.setFollowOffset(-this.offsetX, this.lookUp);
   }
 
   snap(target) {
     this.offsetX = 0;
-    this.cam.setFollowOffset(0, this.cfg.lookUp);
-    this.cam.centerOn(target.x, target.y - this.cfg.lookUp);
+    this.cam.setFollowOffset(0, this.lookUp);
+    this.cam.centerOn(target.x, target.y - this.lookUp);
   }
 }

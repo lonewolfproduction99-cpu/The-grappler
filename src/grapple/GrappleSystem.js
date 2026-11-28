@@ -40,6 +40,7 @@ export class GrappleSystem {
     this.ropeLength = Math.max(this.cfg.minRopeLength, Math.min(d, this.cfg.range));
     this.blockedSteps = 0;
     this.pendingPressMs = 0;
+    this.taut = false;
     anchor.onAttach(player);
   }
 
@@ -110,14 +111,33 @@ export class GrappleSystem {
 
     const rx = player.x - a.x, ry = player.y - a.y;
     const d = Math.hypot(rx, ry);
-    if (d <= this.ropeLength || d < 1e-6) return null;
+    if (d <= this.ropeLength || d < 1e-6) {
+      if (d < this.ropeLength - 2) this.taut = false;
+      return null;
+    }
 
     const nx = rx / d, ny = ry / d;
     const x = a.x + nx * this.ropeLength;
     const y = a.y + ny * this.ropeLength;
     let { vx, vy } = player;
     const vr = vx * nx + vy * ny;
-    if (vr > 0) { vx -= nx * vr; vy -= ny * vr; }
+    if (vr > 0) {
+      vx -= nx * vr; vy -= ny * vr;
+      // Rope snapping taut after slack: redirect part of the lost radial speed into
+      // the swing so a falling attach turns into a strong swing instead of a dead stop.
+      // Only on the snap — continuous corrections (gravity) are simply removed.
+      if (!this.taut && vr > this.cfg.tautRedirectMinSpeed) {
+        let tx = -ny, ty = nx; // tangent
+        let vt = vx * tx + vy * ty;
+        let sign = Math.sign(vt) || Math.sign(player.vx) || player.facing;
+        if (Math.abs(vt) < 1) sign = player.facing;
+        const extra = vr * this.cfg.tautRedirect;
+        const newVt = Math.sign(sign) * Math.hypot(vt, extra);
+        vx += tx * (newVt - vt);
+        vy += ty * (newVt - vt);
+      }
+    }
+    this.taut = true;
     return { x, y, vx, vy };
   }
 }
