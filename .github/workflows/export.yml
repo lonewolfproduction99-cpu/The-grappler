@@ -1,0 +1,22 @@
+name: Temporary build export (for headless testing)
+on:
+  push:
+    branches: [ci-export]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: |
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-export-dist
+          git rm -rfq --cached .
+          git add -f dist
+          git commit -qm "build export"
+          git push -f origin ci-export-dist
